@@ -1,0 +1,183 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #000;
+}
+
+/* Cabeçalho do aplicativo */
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 10px;
+    background: rgba(15, 15, 15, 0.95);
+    text-align: center;
+    border-bottom: 2px solid #d4af37;
+    z-index: 1000;
+}
+
+.cabecalho h1 {
+    color: #e7a0b9;
+    font-size: 27px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.cabecalho p {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+/* Mensagem de orientação */
+.instrucao {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 450px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+/* Painel de informações do produto */
+.produto {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 420px;
+    padding: 22px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #e7a0b9;
+    border-radius: 18px;
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    animation: aparecer 0.4s ease;
+}
+
+/* Oculta o painel quando não há reconhecimento */
+.produto[hidden] {
+    display: none !important;
+}
+
+/* Identificação do produto */
+.identificacao {
+    display: inline-block;
+    background: #e7a0b9;
+    color: #151515;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.produto h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.produto p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.descricao {
+    color: #dddddd;
+}
+
+/* Preço do produto */
+.preco {
+    font-size: 32px;
+    color: #e7a0b9;
+    margin: 12px 0;
+}
+
+/* Nome da loja */
+.produto .loja {
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Ambiente de Realidade Aumentada */
+a-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Rodapé */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 5px;
+    background: rgba(15, 15, 15, 0.9);
+    color: #cccccc;
+    text-align: center;
+    font-size: 11px;
+    z-index: 1000;
+}
+
+/* Animação de aparecimento do painel */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Adaptação para celulares menores */
+@media (max-width: 400px) {
+    .cabecalho h1 {
+        font-size: 23px;
+    }
+
+    .produto {
+        padding: 16px;
+    }
+
+    .produto h2 {
+        font-size: 20px;
+    }
+
+    .preco {
+        font-size: 28px;
+    }
+}
