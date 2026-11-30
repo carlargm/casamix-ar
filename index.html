@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -9,31 +8,27 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Casa Mix AR - V9</title>
-
-    <!-- Bibliotecas de Realidade Aumentada -->
+    <title>Casa Mix AR - V10</title>
 
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
 
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
-
-    <style>
+<style>
 
         * {
             box-sizing: border-box;
         }
 
-        html {
-            overflow: hidden;
-        }
-
-        body {
-            margin: 0;
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
             font-family: Arial, sans-serif;
         }
 
-        /* Interface comercial independente */
+        /* Interface comercial */
 
         #interface {
             position: fixed;
@@ -43,8 +38,6 @@
             z-index: 99999;
             pointer-events: none;
         }
-
-        /* Cabeçalho */
 
         .cabecalho {
             position: absolute;
@@ -70,35 +63,31 @@
             font-size: 11px;
         }
 
-        /* Status do reconhecimento */
-
         #instrucao {
             position: absolute;
-            top: 85px;
+            top: 125px;
             left: 5%;
             width: 90%;
             padding: 10px;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.85);
             color: white;
             border-radius: 10px;
             text-align: center;
             font-size: 12px;
         }
 
-        /* Guia de enquadramento */
-
         #guia {
             position: absolute;
-            top: 43%;
+            top: 45%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 48vw;
+            width: 45vw;
             aspect-ratio: 1;
             border: 2px dashed white;
             border-radius: 12px;
         }
 
-        /* Informações do produto */
+        /* Painel compacto */
 
         #produto {
             position: absolute;
@@ -106,7 +95,7 @@
             left: 4%;
             width: 92%;
             padding: 12px;
-            background: rgba(20, 20, 20, 0.96);
+            background: #151515;
             border: 1px solid #d4af37;
             border-radius: 15px;
             color: white;
@@ -141,8 +130,6 @@
             color: #e89ab7;
         }
 
-        /* Rodapé */
-
         footer {
             position: absolute;
             bottom: 0;
@@ -159,13 +146,11 @@
             display: none !important;
         }
 
-    </style>
+    #seletor {position:absolute;top:75px;left:4%;width:92%;display:flex;gap:4px;pointer-events:auto} #seletor button {flex:1;padding:10px 2px;background:#151515;color:#f4b6cf;border:1px solid #d4af37;border-radius:8px;font-size:12px} </style>
 
 </head>
 
 <body>
-
-    <!-- Ambiente de Realidade Aumentada -->
 
     <a-scene
         embedded
@@ -183,7 +168,7 @@
         </a-entity>
 
         <a-entity
-            light="type: directional; intensity: 0.7"
+            light="type: directional; intensity: 0.8"
             position="1 3 2">
         </a-entity>
 
@@ -198,108 +183,14 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <!-- Modelo tridimensional do perfume -->
-
-            <a-entity
-                position="0 0.12 0.20"
-                rotation="-90 0 0"
-                scale="0.35 0.35 0.35">
-
-                <!-- Corpo rosa -->
-
-                <a-box
-                    position="0 0.54 0"
-                    width="0.72"
-                    height="0.92"
-                    depth="0.38"
-                    color="#D98CA8"
-                    material="metalness: 0.1;
-                              roughness: 0.35;">
-                </a-box>
-
-                <!-- Base do perfume -->
-
-                <a-box
-                    position="0 0.04 0"
-                    width="0.74"
-                    height="0.08"
-                    depth="0.40"
-                    color="#F5C4D5">
-                </a-box>
-
-                <!-- Gargalo dourado -->
-
-                <a-cylinder
-                    position="0 1.06 0"
-                    radius="0.12"
-                    height="0.12"
-                    color="#D4AF37">
-                </a-cylinder>
-
-                <!-- Tampa dourada -->
-
-                <a-cylinder
-                    position="0 1.25 0"
-                    radius="0.17"
-                    height="0.26"
-                    color="#D4AF37"
-                    segments-radial="48"
-                    material="metalness: 0.2;
-                              roughness: 0.35;">
-                </a-cylinder>
-
-                <!-- Etiqueta -->
-
-                <a-plane
-                    position="0 0.54 0.23"
-                    width="0.56"
-                    height="0.50"
-                    material="color: #FFF0F5;
-                              shader: flat;
-                              side: double;">
-                </a-plane>
-
-                <!-- Nome da marca -->
-
-                <a-text
-                    value="CASA MIX"
-                    position="0 0.67 0.26"
-                    align="center"
-                    width="1.5"
-                    color="#222222">
-                </a-text>
-
-                <!-- Nome do perfume -->
-
-                <a-text
-                    value="FLORAL"
-                    position="0 0.54 0.26"
-                    align="center"
-                    width="1.4"
-                    color="#A04C70">
-                </a-text>
-
-                <!-- Volume -->
-
-                <a-text
-                    value="100 ml"
-                    position="0 0.40 0.26"
-                    align="center"
-                    width="1.1"
-                    color="#333333">
-                </a-text>
-
-            </a-entity>
-
-        </a-marker>
-
-        <!-- Câmera -->
+            <a-entity id="modelo" gltf-model="url(modelos/body_splash.glb)" position="0 0.12 0" rotation="-90 0 0" scale="0.55 0.55 0.55"></a-entity>
+</a-marker>
 
         <a-entity camera></a-entity>
 
     </a-scene>
 
-    <!-- Interface comercial -->
+    <!-- Interface -->
 
     <div id="interface">
 
@@ -311,7 +202,7 @@
 
         </header>
 
-        <div id="instrucao">
+        <div id="seletor"><button onclick="escolher(0)">Body Splash</button><button onclick="escolher(1)">Paleta</button><button onclick="escolher(2)">Gloss</button></div><div id="instrucao">
             Posicione o marcador Hiro na área indicada.
         </div>
 
@@ -323,12 +214,12 @@
                 PRODUTO IDENTIFICADO
             </span>
 
-            <h2>Perfume Feminino Floral</h2>
+            <h2>Body Splash Wepink</h2>
 
-            <p>Fragrância delicada e envolvente | 100 ml</p>
+            <p>Heaven Pink | 200 ml</p>
 
             <div class="preco">
-                R$ 39,90
+                Preço a consultar
             </div>
 
             <p class="loja">
@@ -338,16 +229,16 @@
         </section>
 
         <footer>
-            Projeto acadêmico | Realidade Aumentada | V9
+            Projeto acadêmico | Realidade Aumentada | V10
         </footer>
 
     </div>
 
-    <!-- Controle de reconhecimento -->
-
     <script>
 
-        const marcador =
+        const dados = [['body_splash','Body Splash Wepink','Heaven Pink | 200 ml'],['paleta_playboy','Paleta Playboy','Paleta de sombras'],['gloss_franciny','Gloss Fran','Fran by Franciny Ehlke']];
+function escolher(i) {const d=dados[i];document.getElementById('modelo').setAttribute('gltf-model','url(modelos/'+d[0]+'.glb)');document.querySelector('#produto h2').textContent=d[1];document.querySelector('#produto p').textContent=d[2];}
+const marcador =
             document.getElementById("marcador");
 
         const produto =
@@ -359,7 +250,7 @@
         const guia =
             document.getElementById("guia");
 
-        /* Marcador reconhecido */
+        /* Reconhecimento do marcador */
 
         marcador.addEventListener("markerFound", function () {
 
@@ -375,8 +266,6 @@
 
         });
 
-        /* Marcador fora do campo de visão */
-
         marcador.addEventListener("markerLost", function () {
 
             produto.hidden = true;
@@ -387,7 +276,7 @@
                 "Posicione o marcador Hiro na área indicada.";
 
             instrucao.style.background =
-                "rgba(0, 0, 0, 0.8)";
+                "rgba(0, 0, 0, 0.85)";
 
         });
 
