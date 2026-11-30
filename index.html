@@ -1,7 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -9,145 +11,23 @@
 
     <title>Casa Mix AR</title>
 
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <!-- Biblioteca A-Frame -->
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
 
+    <!-- Biblioteca AR.js -->
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 
-    <style>
-        body {
-            margin: 0;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-        }
-
-        .cabecalho {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 15px 0;
-            background: #151515;
-            color: #ffffff;
-            text-align: center;
-            z-index: 1000;
-        }
-
-        .cabecalho h1 {
-            color: #e89ab7;
-            font-size: 25px;
-            margin: 0;
-        }
-
-        .cabecalho p {
-            font-size: 12px;
-            margin: 5px 0 0;
-        }
-
-        #instrucao {
-            position: fixed;
-            top: 95px;
-            left: 5%;
-            width: 90%;
-            padding: 12px;
-            box-sizing: border-box;
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            text-align: center;
-            border-radius: 10px;
-            z-index: 1000;
-        }
-
-        #produto {
-            position: fixed;
-            bottom: 45px;
-            left: 5%;
-            width: 90%;
-            box-sizing: border-box;
-            padding: 18px;
-            background: rgba(20, 20, 20, 0.95);
-            color: white;
-            border: 1px solid #d4af37;
-            border-radius: 15px;
-            text-align: center;
-            z-index: 1000;
-        }
-
-        #produto h2 {
-            color: #e89ab7;
-            margin: 8px 0;
-        }
-
-        #produto p {
-            margin: 6px 0;
-        }
-
-        .identificacao {
-            color: #85e89d;
-            font-size: 12px;
-        }
-
-        .preco {
-            color: #d4af37;
-            font-size: 28px;
-            margin: 10px 0;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            padding: 10px 0;
-            background: #151515;
-            color: white;
-            text-align: center;
-            font-size: 11px;
-            z-index: 1000;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-    </style>
 </head>
 
-<body>
-
-    <header class="cabecalho">
-        <h1>CASA MIX AR</h1>
-        <p>Realidade Aumentada aplicada ao comércio</p>
-    </header>
-
-    <div id="instrucao">
-        Aponte a câmera para o marcador Hiro.
-    </div>
-
-    <section id="produto" hidden>
-
-        <span class="identificacao">
-            PRODUTO IDENTIFICADO
-        </span>
-
-        <h2>Perfume Feminino</h2>
-
-        <p>Fragrância floral, delicada e elegante.</p>
-
-        <p>Conteúdo: 100 ml</p>
-
-        <h3 class="preco">R$ 39,90</h3>
-
-        <p>Casa Mix Shopping</p>
-
-    </section>
+<body style="margin: 0; overflow: hidden;">
 
     <a-scene
         embedded
-        arjs
-        vr-mode-ui="enabled: false">
+        vr-mode-ui="enabled: false"
+        arjs="sourceType: webcam; debugUIEnabled: false;">
 
-        <a-marker
-            id="marcador"
-            preset="hiro"
-            emitevents="true">
+        <!-- Marcador Hiro -->
+        <a-marker preset="hiro">
 
             <!-- Corpo do perfume -->
             <a-box
@@ -155,8 +35,7 @@
                 width="0.7"
                 height="1"
                 depth="0.4"
-                color="#D88CA5"
-                material="metalness: 0.2; roughness: 0.3">
+                color="#D88CA5">
             </a-box>
 
             <!-- Tampa dourada -->
@@ -172,7 +51,7 @@
                 position="0 0.5 0.205"
                 width="0.55"
                 height="0.4"
-                color="#FFF0F5">
+                color="#FFFFFF">
             </a-plane>
 
             <!-- Nome da loja -->
@@ -181,7 +60,7 @@
                 position="0 0.55 0.215"
                 align="center"
                 width="1.5"
-                color="#333333">
+                color="#000000">
             </a-text>
 
             <a-text
@@ -189,50 +68,15 @@
                 position="0 0.43 0.215"
                 align="center"
                 width="1.2"
-                color="#333333">
+                color="#000000">
             </a-text>
 
         </a-marker>
 
+        <!-- Câmera -->
         <a-entity camera></a-entity>
 
     </a-scene>
-
-    <footer>
-        Projeto acadêmico - Realidade Aumentada
-    </footer>
-
-    <script>
-
-        const marcador = document.getElementById("marcador");
-        const produto = document.getElementById("produto");
-        const instrucao = document.getElementById("instrucao");
-
-        marcador.addEventListener("markerFound", function () {
-
-            produto.hidden = false;
-
-            instrucao.textContent =
-                "Marcador reconhecido com sucesso!";
-
-            instrucao.style.background =
-                "rgba(20, 110, 50, 0.95)";
-
-        });
-
-        marcador.addEventListener("markerLost", function () {
-
-            produto.hidden = true;
-
-            instrucao.textContent =
-                "Aponte a câmera para o marcador Hiro.";
-
-            instrucao.style.background =
-                "rgba(0, 0, 0, 0.8)";
-
-        });
-
-    </script>
 
 </body>
 
