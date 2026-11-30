@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 
     <meta charset="UTF-8">
@@ -9,7 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Casa Mix AR - V8</title>
+    <title>Casa Mix AR - V8.1</title>
 
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
 
@@ -28,13 +27,12 @@
             height: 100%;
             overflow: hidden;
             font-family: Arial, sans-serif;
+            background: transparent !important;
         }
 
-        html {
-            background: #101010;
+        a-scene {
+            background: transparent !important;
         }
-
-        /* Dimensões proporcionais da câmera */
 
         :root {
             --camera-width: 100vw;
@@ -44,24 +42,18 @@
 
         #arjs-video,
         .a-canvas {
-
             position: fixed !important;
-
             width: var(--camera-width) !important;
             height: var(--camera-height) !important;
-
             top: var(--camera-top) !important;
             left: 50% !important;
-
             margin: 0 !important;
-
             transform: translate(-50%, -50%) !important;
-
         }
 
         #arjs-video {
             object-fit: contain !important;
-            z-index: -2 !important;
+            z-index: 0 !important;
         }
 
         .a-canvas {
@@ -127,7 +119,7 @@
             border-radius: 12px;
         }
 
-        /* Painel compacto */
+        /* Painel de informações */
 
         #produto {
             position: absolute;
@@ -192,6 +184,8 @@
 
 <body>
 
+    <!-- Ambiente de Realidade Aumentada -->
+
     <a-scene
         embedded
         vr-mode-ui="enabled: false"
@@ -223,14 +217,14 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <!-- Perfume -->
+            <!-- Modelo tridimensional do perfume -->
 
             <a-entity
                 position="0 0.12 0.20"
                 rotation="-90 0 0"
                 scale="0.40 0.40 0.40">
 
-                <!-- Corpo -->
+                <!-- Corpo do perfume -->
 
                 <a-box
                     position="0 0.54 0"
@@ -242,7 +236,7 @@
                               roughness: 0.35;">
                 </a-box>
 
-                <!-- Base sem sobreposição -->
+                <!-- Base -->
 
                 <a-box
                     position="0 0.04 0"
@@ -261,7 +255,7 @@
                     color="#D4AF37">
                 </a-cylinder>
 
-                <!-- Tampa -->
+                <!-- Tampa dourada -->
 
                 <a-cylinder
                     position="0 1.25 0"
@@ -273,7 +267,7 @@
                               roughness: 0.35;">
                 </a-cylinder>
 
-                <!-- Etiqueta única -->
+                <!-- Etiqueta -->
 
                 <a-plane
                     position="0 0.54 0.23"
@@ -283,7 +277,7 @@
                               shader: flat;">
                 </a-plane>
 
-                <!-- Textos afastados da superfície -->
+                <!-- Nome da marca -->
 
                 <a-text
                     value="CASA MIX"
@@ -313,11 +307,13 @@
 
         </a-marker>
 
+        <!-- Câmera -->
+
         <a-entity camera></a-entity>
 
     </a-scene>
 
-    <!-- Interface -->
+    <!-- Interface comercial -->
 
     <div id="interface">
 
@@ -356,7 +352,7 @@
         </section>
 
         <footer>
-            Projeto acadêmico | Realidade Aumentada | V8
+            Projeto acadêmico | Realidade Aumentada | V8.1
         </footer>
 
     </div>
@@ -375,7 +371,7 @@
         const guia =
             document.getElementById("guia");
 
-        /* Ajuste proporcional da imagem */
+        /* Ajuste proporcional da câmera */
 
         function ajustarCamera() {
 
@@ -413,7 +409,7 @@
 
         }
 
-        /* Aguarda a inicialização da câmera */
+        /* Inicialização da câmera */
 
         const esperarCamera = setInterval(function () {
 
@@ -440,7 +436,7 @@
             ajustarCamera
         );
 
-        /* Reconhecimento do marcador */
+        /* Marcador reconhecido */
 
         marcador.addEventListener("markerFound", function () {
 
@@ -455,6 +451,8 @@
                 "rgba(20, 110, 50, 0.95)";
 
         });
+
+        /* Marcador fora do campo de visão */
 
         marcador.addEventListener("markerLost", function () {
 
