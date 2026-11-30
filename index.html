@@ -1,84 +1,118 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Casa Mix AR</title>
 
-    <link rel="stylesheet" href="style.css" />
+    <!-- Arquivo de estilização -->
+    <link rel="stylesheet" href="style.css">
 
     <!-- Biblioteca para elementos virtuais 3D -->
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
     <!-- Biblioteca de Realidade Aumentada -->
     <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
-  </head>
 
-  <body>
+</head>
+
+<body>
+
     <!-- Cabeçalho do aplicativo -->
     <header class="cabecalho">
-      <h1>CASA MIX AR</h1>
-      <p>Realidade Aumentada aplicada ao comércio</p>
+
+        <h1>CASA MIX AR</h1>
+
+        <p>Realidade Aumentada aplicada ao comércio</p>
+
     </header>
 
     <!-- Orientação para o usuário -->
     <div id="instrucao" class="instrucao">
-      Aponte a câmera para o marcador do produto.
+
+        Aponte a câmera para o marcador do produto.
+
     </div>
 
     <!-- Painel de informações do produto -->
     <section id="produto" class="produto" hidden>
-      <span class="identificacao"> PRODUTO IDENTIFICADO </span>
 
-      <h2>Perfume Feminino</h2>
+        <span class="identificacao">
+            PRODUTO IDENTIFICADO
+        </span>
 
-      <p class="descricao">Fragrância floral, delicada e elegante.</p>
+        <h2>Perfume Feminino</h2>
 
-      <p>Conteúdo: 100 ml</p>
+        <p class="descricao">
+            Fragrância floral, delicada e elegante.
+        </p>
 
-      <h3 class="preco">R$ 39,90</h3>
+        <p>Conteúdo: 100 ml</p>
 
-      <p class="loja">Casa Mix Shopping</p>
+        <h3 class="preco">R$ 39,90</h3>
+
+        <p class="loja">Casa Mix Shopping</p>
+
     </section>
 
     <!-- Ambiente de Realidade Aumentada -->
     <a-scene
-      embedded
-      vr-mode-ui="enabled: false"
-      renderer="alpha: true; antialias: true"
-      arjs="sourceType: webcam; debugUIEnabled: false;"
-    >
-      <!-- Marcador de reconhecimento -->
-      <a-marker id="marcador" preset="hiro" emitevents="true">
-        <!-- Objeto virtual tridimensional -->
-        <a-box
-          position="0 0.5 0"
-          width="0.7"
-          height="1"
-          depth="0.4"
-          color="#D88CA5"
-        >
-        </a-box>
+        embedded
+        vr-mode-ui="enabled: false"
+        renderer="alpha: true; antialias: true"
+        arjs="sourceType: webcam;
+              sourceWidth: 640;
+              sourceHeight: 480;
+              displayWidth: 640;
+              displayHeight: 480;
+              debugUIEnabled: false;">
 
-        <!-- Tampa do perfume virtual -->
-        <a-cylinder
-          position="0 1.15 0"
-          radius="0.15"
-          height="0.3"
-          color="#D4AF37"
-        >
-        </a-cylinder>
-      </a-marker>
+        <!-- Marcador de reconhecimento Hiro -->
+        <a-marker
+            id="marcador"
+            preset="hiro"
+            emitevents="true">
 
-      <!-- Câmera -->
-      <a-entity camera></a-entity>
+            <!-- Corpo do perfume virtual -->
+            <a-box
+                position="0 0.5 0"
+                width="0.7"
+                height="1"
+                depth="0.4"
+                color="#D88CA5">
+            </a-box>
+
+            <!-- Tampa do perfume virtual -->
+            <a-cylinder
+                position="0 1.15 0"
+                radius="0.15"
+                height="0.3"
+                color="#D4AF37">
+            </a-cylinder>
+
+        </a-marker>
+
+        <!-- Câmera da Realidade Aumentada -->
+        <a-entity camera></a-entity>
+
     </a-scene>
 
-    <!-- Rodapé -->
-    <footer>Projeto acadêmico - Realidade Aumentada</footer>
+    <!-- Rodapé do aplicativo -->
+    <footer>
 
+        Projeto acadêmico - Realidade Aumentada
+
+    </footer>
+
+    <!-- Arquivo JavaScript -->
     <script src="script.js"></script>
-  </body>
+
+</body>
+
 </html>
