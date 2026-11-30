@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 
     <meta charset="UTF-8">
@@ -8,7 +9,9 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Casa Mix AR - V8.1</title>
+    <title>Casa Mix AR - V9</title>
+
+    <!-- Bibliotecas de Realidade Aumentada -->
 
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
 
@@ -20,47 +23,17 @@
             box-sizing: border-box;
         }
 
-        html, body {
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100%;
-            height: 100%;
+        html {
+            overflow: hidden;
+        }
+
+        body {
+            margin: 0;
             overflow: hidden;
             font-family: Arial, sans-serif;
-            background: transparent !important;
         }
 
-        a-scene {
-            background: transparent !important;
-        }
-
-        :root {
-            --camera-width: 100vw;
-            --camera-height: 75vw;
-            --camera-top: 45dvh;
-        }
-
-        #arjs-video,
-        .a-canvas {
-            position: fixed !important;
-            width: var(--camera-width) !important;
-            height: var(--camera-height) !important;
-            top: var(--camera-top) !important;
-            left: 50% !important;
-            margin: 0 !important;
-            transform: translate(-50%, -50%) !important;
-        }
-
-        #arjs-video {
-            object-fit: contain !important;
-            z-index: 0 !important;
-        }
-
-        .a-canvas {
-            z-index: 1 !important;
-        }
-
-        /* Interface comercial */
+        /* Interface comercial independente */
 
         #interface {
             position: fixed;
@@ -70,6 +43,8 @@
             z-index: 99999;
             pointer-events: none;
         }
+
+        /* Cabeçalho */
 
         .cabecalho {
             position: absolute;
@@ -95,31 +70,35 @@
             font-size: 11px;
         }
 
+        /* Status do reconhecimento */
+
         #instrucao {
             position: absolute;
             top: 85px;
             left: 5%;
             width: 90%;
             padding: 10px;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.8);
             color: white;
             border-radius: 10px;
             text-align: center;
             font-size: 12px;
         }
 
+        /* Guia de enquadramento */
+
         #guia {
             position: absolute;
-            top: 45%;
+            top: 43%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 45vw;
+            width: 48vw;
             aspect-ratio: 1;
             border: 2px dashed white;
             border-radius: 12px;
         }
 
-        /* Painel de informações */
+        /* Informações do produto */
 
         #produto {
             position: absolute;
@@ -127,7 +106,7 @@
             left: 4%;
             width: 92%;
             padding: 12px;
-            background: #151515;
+            background: rgba(20, 20, 20, 0.96);
             border: 1px solid #d4af37;
             border-radius: 15px;
             color: white;
@@ -161,6 +140,8 @@
         .loja {
             color: #e89ab7;
         }
+
+        /* Rodapé */
 
         footer {
             position: absolute;
@@ -202,7 +183,7 @@
         </a-entity>
 
         <a-entity
-            light="type: directional; intensity: 0.8"
+            light="type: directional; intensity: 0.7"
             position="1 3 2">
         </a-entity>
 
@@ -222,9 +203,9 @@
             <a-entity
                 position="0 0.12 0.20"
                 rotation="-90 0 0"
-                scale="0.40 0.40 0.40">
+                scale="0.35 0.35 0.35">
 
-                <!-- Corpo do perfume -->
+                <!-- Corpo rosa -->
 
                 <a-box
                     position="0 0.54 0"
@@ -236,7 +217,7 @@
                               roughness: 0.35;">
                 </a-box>
 
-                <!-- Base -->
+                <!-- Base do perfume -->
 
                 <a-box
                     position="0 0.04 0"
@@ -246,7 +227,7 @@
                     color="#F5C4D5">
                 </a-box>
 
-                <!-- Gargalo -->
+                <!-- Gargalo dourado -->
 
                 <a-cylinder
                     position="0 1.06 0"
@@ -262,7 +243,7 @@
                     radius="0.17"
                     height="0.26"
                     color="#D4AF37"
-                    segments-radial="64"
+                    segments-radial="48"
                     material="metalness: 0.2;
                               roughness: 0.35;">
                 </a-cylinder>
@@ -274,7 +255,8 @@
                     width="0.56"
                     height="0.50"
                     material="color: #FFF0F5;
-                              shader: flat;">
+                              shader: flat;
+                              side: double;">
                 </a-plane>
 
                 <!-- Nome da marca -->
@@ -287,6 +269,8 @@
                     color="#222222">
                 </a-text>
 
+                <!-- Nome do perfume -->
+
                 <a-text
                     value="FLORAL"
                     position="0 0.54 0.26"
@@ -294,6 +278,8 @@
                     width="1.4"
                     color="#A04C70">
                 </a-text>
+
+                <!-- Volume -->
 
                 <a-text
                     value="100 ml"
@@ -352,10 +338,12 @@
         </section>
 
         <footer>
-            Projeto acadêmico | Realidade Aumentada | V8.1
+            Projeto acadêmico | Realidade Aumentada | V9
         </footer>
 
     </div>
+
+    <!-- Controle de reconhecimento -->
 
     <script>
 
@@ -370,71 +358,6 @@
 
         const guia =
             document.getElementById("guia");
-
-        /* Ajuste proporcional da câmera */
-
-        function ajustarCamera() {
-
-            const video =
-                document.querySelector("#arjs-video");
-
-            if (!video || !video.videoWidth) {
-                return;
-            }
-
-            const proporcao =
-                video.videoWidth / video.videoHeight;
-
-            const larguraTela = window.innerWidth;
-
-            const alturaDisponivel =
-                window.innerHeight * 0.48;
-
-            const largura = Math.min(
-                larguraTela,
-                alturaDisponivel * proporcao
-            );
-
-            const altura = largura / proporcao;
-
-            document.documentElement.style.setProperty(
-                "--camera-width",
-                largura + "px"
-            );
-
-            document.documentElement.style.setProperty(
-                "--camera-height",
-                altura + "px"
-            );
-
-        }
-
-        /* Inicialização da câmera */
-
-        const esperarCamera = setInterval(function () {
-
-            const video =
-                document.querySelector("#arjs-video");
-
-            if (video && video.videoWidth > 0) {
-
-                ajustarCamera();
-
-                video.addEventListener(
-                    "resize",
-                    ajustarCamera
-                );
-
-                clearInterval(esperarCamera);
-
-            }
-
-        }, 300);
-
-        window.addEventListener(
-            "resize",
-            ajustarCamera
-        );
 
         /* Marcador reconhecido */
 
@@ -464,7 +387,7 @@
                 "Posicione o marcador Hiro na área indicada.";
 
             instrucao.style.background =
-                "rgba(0, 0, 0, 0.85)";
+                "rgba(0, 0, 0, 0.8)";
 
         });
 
