@@ -1,9 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -11,37 +9,119 @@
 
     <title>Casa Mix AR</title>
 
-    <!-- Arquivo de estilização -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Biblioteca para elementos virtuais 3D -->
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
-    <!-- Biblioteca de Realidade Aumentada -->
-    <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .cabecalho {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: #151515;
+            color: #ffffff;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .cabecalho h1 {
+            color: #e89ab7;
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .cabecalho p {
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        #instrucao {
+            position: fixed;
+            top: 95px;
+            left: 5%;
+            width: 90%;
+            padding: 12px;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            z-index: 1000;
+        }
+
+        #produto {
+            position: fixed;
+            bottom: 45px;
+            left: 5%;
+            width: 90%;
+            box-sizing: border-box;
+            padding: 18px;
+            background: rgba(20, 20, 20, 0.95);
+            color: white;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        #produto h2 {
+            color: #e89ab7;
+            margin: 8px 0;
+        }
+
+        #produto p {
+            margin: 6px 0;
+        }
+
+        .identificacao {
+            color: #85e89d;
+            font-size: 12px;
+        }
+
+        .preco {
+            color: #d4af37;
+            font-size: 28px;
+            margin: 10px 0;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 10px 0;
+            background: #151515;
+            color: white;
+            text-align: center;
+            font-size: 11px;
+            z-index: 1000;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Cabeçalho do aplicativo -->
     <header class="cabecalho">
-
         <h1>CASA MIX AR</h1>
-
         <p>Realidade Aumentada aplicada ao comércio</p>
-
     </header>
 
-    <!-- Orientação para o usuário -->
-    <div id="instrucao" class="instrucao">
-
-        Aponte a câmera para o marcador do produto.
-
+    <div id="instrucao">
+        Aponte a câmera para o marcador Hiro.
     </div>
 
-    <!-- Painel de informações do produto -->
-    <section id="produto" class="produto" hidden>
+    <section id="produto" hidden>
 
         <span class="identificacao">
             PRODUTO IDENTIFICADO
@@ -49,46 +129,37 @@
 
         <h2>Perfume Feminino</h2>
 
-        <p class="descricao">
-            Fragrância floral, delicada e elegante.
-        </p>
+        <p>Fragrância floral, delicada e elegante.</p>
 
         <p>Conteúdo: 100 ml</p>
 
         <h3 class="preco">R$ 39,90</h3>
 
-        <p class="loja">Casa Mix Shopping</p>
+        <p>Casa Mix Shopping</p>
 
     </section>
 
-    <!-- Ambiente de Realidade Aumentada -->
     <a-scene
         embedded
-        vr-mode-ui="enabled: false"
-        renderer="alpha: true; antialias: true"
-        arjs="sourceType: webcam;
-              sourceWidth: 640;
-              sourceHeight: 480;
-              displayWidth: 640;
-              displayHeight: 480;
-              debugUIEnabled: false;">
+        arjs
+        vr-mode-ui="enabled: false">
 
-        <!-- Marcador de reconhecimento Hiro -->
         <a-marker
             id="marcador"
             preset="hiro"
             emitevents="true">
 
-            <!-- Corpo do perfume virtual -->
+            <!-- Corpo do perfume -->
             <a-box
                 position="0 0.5 0"
                 width="0.7"
                 height="1"
                 depth="0.4"
-                color="#D88CA5">
+                color="#D88CA5"
+                material="metalness: 0.2; roughness: 0.3">
             </a-box>
 
-            <!-- Tampa do perfume virtual -->
+            <!-- Tampa dourada -->
             <a-cylinder
                 position="0 1.15 0"
                 radius="0.15"
@@ -96,22 +167,72 @@
                 color="#D4AF37">
             </a-cylinder>
 
+            <!-- Etiqueta do perfume -->
+            <a-plane
+                position="0 0.5 0.205"
+                width="0.55"
+                height="0.4"
+                color="#FFF0F5">
+            </a-plane>
+
+            <!-- Nome da loja -->
+            <a-text
+                value="CASA MIX"
+                position="0 0.55 0.215"
+                align="center"
+                width="1.5"
+                color="#333333">
+            </a-text>
+
+            <a-text
+                value="PERFUME"
+                position="0 0.43 0.215"
+                align="center"
+                width="1.2"
+                color="#333333">
+            </a-text>
+
         </a-marker>
 
-        <!-- Câmera da Realidade Aumentada -->
         <a-entity camera></a-entity>
 
     </a-scene>
 
-    <!-- Rodapé do aplicativo -->
     <footer>
-
         Projeto acadêmico - Realidade Aumentada
-
     </footer>
 
-    <!-- Arquivo JavaScript -->
-    <script src="script.js"></script>
+    <script>
+
+        const marcador = document.getElementById("marcador");
+        const produto = document.getElementById("produto");
+        const instrucao = document.getElementById("instrucao");
+
+        marcador.addEventListener("markerFound", function () {
+
+            produto.hidden = false;
+
+            instrucao.textContent =
+                "Marcador reconhecido com sucesso!";
+
+            instrucao.style.background =
+                "rgba(20, 110, 50, 0.95)";
+
+        });
+
+        marcador.addEventListener("markerLost", function () {
+
+            produto.hidden = true;
+
+            instrucao.textContent =
+                "Aponte a câmera para o marcador Hiro.";
+
+            instrucao.style.background =
+                "rgba(0, 0, 0, 0.8)";
+
+        });
+
+    </script>
 
 </body>
 
