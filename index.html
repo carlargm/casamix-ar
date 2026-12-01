@@ -9,7 +9,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Casa Mix AR - V13</title>
+    <title>Casa Mix AR - V14</title>
 
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
 
@@ -40,12 +40,14 @@
             pointer-events: none;
         }
 
+        /* CABEÇALHO */
+
         .cabecalho {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 14px 10px;
+            padding: 9px;
             background: #151515;
             text-align: center;
             color: white;
@@ -54,21 +56,23 @@
 
         .cabecalho h1 {
             margin: 0;
-            font-size: 25px;
+            font-size: 23px;
             color: #e89ab7;
             letter-spacing: 2px;
         }
 
         .cabecalho p {
-            margin: 6px 0 0;
-            font-size: 11px;
+            margin: 4px 0 0;
+            font-size: 10px;
         }
+
+        /* SELEÇÃO DOS PRODUTOS */
 
         #seletor {
             position: absolute;
-            top: 76px;
-            left: 4%;
-            width: 92%;
+            top: 64px;
+            left: 3%;
+            width: 94%;
             display: flex;
             gap: 5px;
             pointer-events: auto;
@@ -76,7 +80,7 @@
 
         #seletor button {
             flex: 1;
-            padding: 11px 3px;
+            padding: 10px 3px;
             background: #151515;
             color: #e89ab7;
             border: 1px solid #d4af37;
@@ -91,90 +95,142 @@
             color: #151515;
         }
 
+        /* INSTRUÇÕES */
+
         #instrucao {
             position: absolute;
-            top: 125px;
-            left: 4%;
-            width: 92%;
-            padding: 9px;
+            top: 108px;
+            left: 3%;
+            width: 94%;
+            padding: 7px;
             background: rgba(0, 0, 0, 0.8);
             color: white;
-            border-radius: 10px;
+            border-radius: 8px;
             text-align: center;
-            font-size: 12px;
+            font-size: 11px;
         }
+
+        /* GUIA CENTRAL */
+
+        #guia {
+            position: absolute;
+            top: 43%;
+            left: 50%;
+            width: 145px;
+            height: 145px;
+            transform: translate(-50%, -50%);
+            border: 2px dashed rgba(255, 255, 255, 0.65);
+            border-radius: 15px;
+        }
+
+        /* PAINEL COMPACTO */
 
         #produto {
             position: absolute;
-            bottom: 35px;
-            left: 4%;
-            width: 92%;
-            padding: 10px;
-            background: rgba(20, 20, 20, 0.96);
+            bottom: 29px;
+            left: 3%;
+            width: 94%;
+            padding: 8px;
+            background: rgba(20, 20, 20, 0.94);
             border: 1px solid #d4af37;
-            border-radius: 16px;
+            border-radius: 12px;
             color: white;
             text-align: center;
+            pointer-events: auto;
         }
 
         .identificacao {
             color: #85e89d;
-            font-size: 10px;
+            font-size: 9px;
             letter-spacing: 1px;
         }
 
         #produto h2 {
             color: #e89ab7;
-            font-size: 19px;
-            margin: 5px 0;
-        }
-
-        #produto p {
-            font-size: 12px;
+            font-size: 17px;
             margin: 3px 0;
         }
 
+        #produto p {
+            font-size: 11px;
+            margin: 2px 0;
+        }
+
         .preco {
-            font-size: 23px;
+            font-size: 17px;
             color: #d4af37;
             font-weight: bold;
-            margin: 5px 0;
+            margin: 4px 0;
         }
 
         .loja {
             color: #e89ab7;
-            font-size: 12px;
+            font-size: 10px;
         }
 
-        #girar {
-            pointer-events: auto;
+        /* BOTÕES */
+
+        .acoes {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 5px;
+        }
+
+        .acoes button {
             background: #e89ab7;
             color: #151515;
             border: none;
-            border-radius: 8px;
-            padding: 9px 20px;
-            margin-top: 7px;
-            font-size: 12px;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 11px;
             font-weight: bold;
             cursor: pointer;
+            pointer-events: auto;
+        }
+
+        #ocultar {
+            background: #333;
+            color: white;
+            border: 1px solid #d4af37;
         }
 
         #statusModelo {
-            margin-top: 5px;
-            font-size: 10px;
+            margin-top: 4px;
+            font-size: 9px;
             color: #d4af37;
         }
+
+        /* BOTÃO PARA RESTAURAR INFORMAÇÕES */
+
+        #mostrarPainel {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 18px;
+            border: 1px solid #d4af37;
+            border-radius: 9px;
+            background: #151515;
+            color: #e89ab7;
+            font-weight: bold;
+            font-size: 12px;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        /* RODAPÉ */
 
         footer {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            padding: 8px;
+            padding: 7px;
             background: #151515;
             color: white;
             text-align: center;
-            font-size: 10px;
+            font-size: 9px;
         }
 
         [hidden] {
@@ -187,7 +243,7 @@
 
 <body>
 
-    <!-- Ambiente de realidade aumentada -->
+    <!-- REALIDADE AUMENTADA -->
 
     <a-scene
         embedded
@@ -198,7 +254,7 @@
               sourceHeight: 720;
               debugUIEnabled: false;">
 
-        <!-- Arquivos GLB da pasta modelos -->
+        <!-- MODELOS GLB -->
 
         <a-assets timeout="20000">
 
@@ -219,23 +275,23 @@
 
         </a-assets>
 
-        <!-- Iluminação -->
+        <!-- ILUMINAÇÃO SUAVE -->
 
         <a-entity
-            light="type: ambient; intensity: 1.2">
+            light="type: ambient; intensity: 0.75">
         </a-entity>
 
         <a-entity
-            light="type: directional; intensity: 0.9"
+            light="type: directional; intensity: 0.55"
             position="1 3 2">
         </a-entity>
 
         <a-entity
-            light="type: directional; intensity: 0.4"
+            light="type: directional; intensity: 0.25"
             position="-1 2 -2">
         </a-entity>
 
-        <!-- Marcador Hiro -->
+        <!-- MARCADOR HIRO -->
 
         <a-marker
             id="marcador"
@@ -246,44 +302,42 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <!-- Base de posicionamento -->
+            <!-- POSICIONAMENTO -->
 
             <a-entity
                 id="suporte"
-                position="0 0.12 0.20"
+                position="0 0.12 0"
                 rotation="-90 0 0">
-
-                <!-- Controle de rotação -->
 
                 <a-entity id="rotacaoProdutos">
 
-                    <!-- Body Splash Wepink -->
+                    <!-- BODY SPLASH -->
 
                     <a-entity
                         id="bodySplash"
                         gltf-model="#arquivoBody"
-                        position="0 -0.29 0"
-                        scale="0.50 0.50 0.50"
+                        position="0 -0.22 0"
+                        scale="0.38 0.38 0.38"
                         visible="true">
                     </a-entity>
 
-                    <!-- Paleta Playboy -->
+                    <!-- PALETA -->
 
                     <a-entity
                         id="paleta"
                         gltf-model="#arquivoPaleta"
-                        position="0 -0.18 0"
-                        scale="0.55 0.55 0.55"
+                        position="0 -0.14 0"
+                        scale="0.43 0.43 0.43"
                         visible="false">
                     </a-entity>
 
-                    <!-- Gloss Franciny -->
+                    <!-- GLOSS -->
 
                     <a-entity
                         id="gloss"
                         gltf-model="#arquivoGloss"
-                        position="0 -0.27 0"
-                        scale="0.55 0.55 0.55"
+                        position="0 -0.22 0"
+                        scale="0.45 0.45 0.45"
                         visible="false">
                     </a-entity>
 
@@ -293,13 +347,13 @@
 
         </a-marker>
 
-        <!-- Câmera -->
+        <!-- CÂMERA -->
 
         <a-entity camera></a-entity>
 
     </a-scene>
 
-    <!-- Interface comercial -->
+    <!-- INTERFACE COMERCIAL -->
 
     <div id="interface">
 
@@ -310,8 +364,6 @@
             <p>Realidade Aumentada aplicada ao comércio</p>
 
         </header>
-
-        <!-- Botões de seleção -->
 
         <div id="seletor">
 
@@ -331,13 +383,13 @@
 
         </div>
 
-        <!-- Instruções -->
-
         <div id="instrucao">
-            Aponte a câmera para o marcador Hiro.
+            Posicione o marcador Hiro dentro da guia.
         </div>
 
-        <!-- Informações do produto -->
+        <div id="guia"></div>
+
+        <!-- PAINEL DE INFORMAÇÕES -->
 
         <section id="produto" hidden>
 
@@ -365,11 +417,21 @@
                 Casa Mix Shopping
             </p>
 
-            <button
-                id="girar"
-                onclick="girarProduto()">
-                Girar produto 360°
-            </button>
+            <div class="acoes">
+
+                <button
+                    id="girar"
+                    onclick="girarProduto()">
+                    Girar 360°
+                </button>
+
+                <button
+                    id="ocultar"
+                    onclick="ocultarPainel()">
+                    Ocultar informações
+                </button>
+
+            </div>
 
             <div id="statusModelo">
                 Carregando modelo 3D...
@@ -377,15 +439,24 @@
 
         </section>
 
+        <button
+            id="mostrarPainel"
+            onclick="mostrarInformacoes()"
+            hidden>
+
+            Mostrar informações
+
+        </button>
+
         <footer>
-            Projeto acadêmico | Realidade Aumentada | V13
+            Projeto acadêmico | Realidade Aumentada | V14
         </footer>
 
     </div>
 
     <script>
 
-        // Elementos da interface
+        // ELEMENTOS DA INTERFACE
 
         const marcador =
             document.getElementById("marcador");
@@ -396,13 +467,19 @@
         const instrucao =
             document.getElementById("instrucao");
 
+        const guia =
+            document.getElementById("guia");
+
         const statusModelo =
             document.getElementById("statusModelo");
 
         const rotacaoProdutos =
             document.getElementById("rotacaoProdutos");
 
-        // Cadastro dos produtos
+        const mostrarPainel =
+            document.getElementById("mostrarPainel");
+
+        // CADASTRO DOS PRODUTOS E TEXTURAS
 
         const dados = [
 
@@ -411,6 +488,7 @@
                 nome: "Body Splash Wepink",
                 descricao: "Heaven Pink | 200 ml",
                 detalhe: "Body Splash feminino",
+                textura: "./modelos/textura_wepink.png",
                 status: "carregando"
             },
 
@@ -419,6 +497,7 @@
                 nome: "Paleta Playboy",
                 descricao: "Paleta de sombras",
                 detalhe: "Maquiagem",
+                textura: "./modelos/textura_playboy.png",
                 status: "carregando"
             },
 
@@ -427,6 +506,7 @@
                 nome: "Gloss Franciny",
                 descricao: "Fran by Franciny Ehlke",
                 detalhe: "Gloss labial",
+                textura: "./modelos/textura_fran.png",
                 status: "carregando"
             }
 
@@ -436,7 +516,11 @@
 
         let girando = false;
 
-        // Atualizar situação do modelo
+        let marcadorVisivel = false;
+
+        let painelOculto = false;
+
+        // ATUALIZAR STATUS
 
         function atualizarStatus() {
 
@@ -445,9 +529,16 @@
             if (estado === "pronto") {
 
                 statusModelo.textContent =
-                    "Modelo GLB carregado!";
+                    "Modelo GLB e textura PNG carregados!";
 
                 statusModelo.style.color = "#85e89d";
+
+            } else if (estado === "texturaErro") {
+
+                statusModelo.textContent =
+                    "GLB carregado. Usando textura original.";
+
+                statusModelo.style.color = "#d4af37";
 
             } else if (estado === "erro") {
 
@@ -459,7 +550,7 @@
             } else {
 
                 statusModelo.textContent =
-                    "Carregando modelo 3D...";
+                    "Carregando modelo e textura...";
 
                 statusModelo.style.color = "#d4af37";
 
@@ -467,89 +558,218 @@
 
         }
 
-        // Configuração dos materiais GLB
+        // PREPARAR MATERIAIS DO MODELO
 
-        function prepararModelo(objeto) {
+        function prepararModelo(objeto, item) {
 
             const malha = objeto.getObject3D("mesh");
 
             if (!malha) {
-                return false;
+
+                item.status = "erro";
+
+                atualizarStatus();
+
+                return;
+
             }
+
+            const THREE = AFRAME.THREE;
+
+            const materiaisTexturizados = new Set();
 
             malha.traverse(function(parte) {
 
-                if (parte.isMesh) {
-
-                    parte.visible = true;
-
-                    parte.frustumCulled = false;
-
-                    const materiais = Array.isArray(parte.material)
-                        ? parte.material
-                        : [parte.material];
-
-                    materiais.forEach(function(material) {
-
-                        if (!material) {
-                            return;
-                        }
-
-                        material.visible = true;
-
-                        material.transparent = false;
-
-                        material.opacity = 1;
-
-                        material.alphaTest = 0;
-
-                        material.side =
-                            AFRAME.THREE.DoubleSide;
-
-                        if ("metalness" in material) {
-                            material.metalness = 0;
-                        }
-
-                        if ("roughness" in material) {
-                            material.roughness = 0.7;
-                        }
-
-                        material.needsUpdate = true;
-
-                    });
-
+                if (!parte.isMesh) {
+                    return;
                 }
+
+                parte.visible = true;
+
+                parte.frustumCulled = false;
+
+                const materiais = Array.isArray(parte.material)
+                    ? parte.material
+                    : [parte.material];
+
+                materiais.forEach(function(material) {
+
+                    if (!material) {
+                        return;
+                    }
+
+                    material.side = THREE.DoubleSide;
+
+                    if ("metalness" in material) {
+
+                        material.metalness = 0;
+
+                    }
+
+                    if ("roughness" in material) {
+
+                        material.roughness = 0.8;
+
+                    }
+
+                    // Substituir somente materiais
+                    // que já possuem textura e coordenadas UV.
+
+                    if (
+                        material.map &&
+                        parte.geometry &&
+                        parte.geometry.attributes.uv
+                    ) {
+
+                        materiaisTexturizados.add(material);
+
+                    }
+
+                    material.needsUpdate = true;
+
+                });
 
             });
 
-            return true;
+            if (materiaisTexturizados.size === 0) {
+
+                item.status = "texturaErro";
+
+                atualizarStatus();
+
+                return;
+
+            }
+
+            // CARREGAR A IMAGEM PNG EXTERNA
+
+            const carregador = new THREE.TextureLoader();
+
+            carregador.load(
+
+                item.textura,
+
+                function(textura) {
+
+                    textura.flipY = false;
+
+                    if (THREE.SRGBColorSpace !== undefined) {
+
+                        textura.colorSpace =
+                            THREE.SRGBColorSpace;
+
+                    } else {
+
+                        textura.encoding =
+                            THREE.sRGBEncoding;
+
+                    }
+
+                    materiaisTexturizados.forEach(
+                        function(material) {
+
+                            const anterior = material.map;
+
+                            // Preservar o mapeamento existente.
+
+                            if (anterior) {
+
+                                textura.wrapS = anterior.wrapS;
+
+                                textura.wrapT = anterior.wrapT;
+
+                                textura.offset.copy(
+                                    anterior.offset
+                                );
+
+                                textura.repeat.copy(
+                                    anterior.repeat
+                                );
+
+                                textura.center.copy(
+                                    anterior.center
+                                );
+
+                                textura.rotation =
+                                    anterior.rotation;
+
+                            }
+
+                            material.map = textura;
+
+                            if (material.color) {
+
+                                material.color.setHex(
+                                    0xffffff
+                                );
+
+                            }
+
+                            textura.needsUpdate = true;
+
+                            material.needsUpdate = true;
+
+                        }
+                    );
+
+                    item.status = "pronto";
+
+                    atualizarStatus();
+
+                },
+
+                undefined,
+
+                function(erro) {
+
+                    console.error(
+                        "Erro na textura:",
+                        item.textura,
+                        erro
+                    );
+
+                    // Manter a textura original do GLB.
+
+                    item.status = "texturaErro";
+
+                    atualizarStatus();
+
+                }
+
+            );
 
         }
 
-        // Verificar carregamento dos três modelos
+        // CARREGAMENTO DOS MODELOS
 
         dados.forEach(function(item) {
 
             const objeto =
                 document.getElementById(item.id);
 
+            let preparado = false;
+
             function modeloPronto() {
+
+                if (preparado) {
+                    return;
+                }
+
+                preparado = true;
 
                 try {
 
-                    item.status = prepararModelo(objeto)
-                        ? "pronto"
-                        : "erro";
+                    prepararModelo(objeto, item);
 
                 } catch (erro) {
 
-                    item.status = "erro";
+                    item.status = "texturaErro";
 
                     console.error(erro);
 
-                }
+                    atualizarStatus();
 
-                atualizarStatus();
+                }
 
             }
 
@@ -582,7 +802,7 @@
 
         });
 
-        // Seleção dos produtos
+        // SELECIONAR PRODUTO
 
         function escolher(indice) {
 
@@ -625,12 +845,19 @@
 
         }
 
-        // Rotação em 360 graus
+        // GIRAR PRODUTO
 
         function girarProduto() {
 
-            if (dados[selecionado].status !== "pronto") {
+            const estado = dados[selecionado].status;
+
+            if (
+                estado !== "pronto" &&
+                estado !== "texturaErro"
+            ) {
+
                 return;
+
             }
 
             if (girando) {
@@ -646,7 +873,7 @@
                 "property: rotation;" +
                 "from: 0 0 0;" +
                 "to: 0 360 0;" +
-                "dur: 5000;" +
+                "dur: 6000;" +
                 "easing: linear;" +
                 "loop: true"
             );
@@ -658,7 +885,7 @@
 
         }
 
-        // Interromper rotação
+        // PARAR ROTAÇÃO
 
         function pararRotacao() {
 
@@ -672,17 +899,51 @@
             girando = false;
 
             document.getElementById("girar")
-                .textContent = "Girar produto 360°";
+                .textContent = "Girar 360°";
 
         }
 
-        // Marcador reconhecido
+        // OCULTAR INFORMAÇÕES
+
+        function ocultarPainel() {
+
+            painelOculto = true;
+
+            produto.hidden = true;
+
+            mostrarPainel.hidden = !marcadorVisivel;
+
+        }
+
+        // MOSTRAR INFORMAÇÕES
+
+        function mostrarInformacoes() {
+
+            if (!marcadorVisivel) {
+                return;
+            }
+
+            painelOculto = false;
+
+            produto.hidden = false;
+
+            mostrarPainel.hidden = true;
+
+        }
+
+        // MARCADOR RECONHECIDO
 
         marcador.addEventListener(
             "markerFound",
             function() {
 
-                produto.hidden = false;
+                marcadorVisivel = true;
+
+                guia.hidden = true;
+
+                produto.hidden = painelOculto;
+
+                mostrarPainel.hidden = !painelOculto;
 
                 instrucao.textContent =
                     "Marcador reconhecido com sucesso!";
@@ -695,18 +956,24 @@
             }
         );
 
-        // Marcador retirado
+        // MARCADOR RETIRADO
 
         marcador.addEventListener(
             "markerLost",
             function() {
 
+                marcadorVisivel = false;
+
                 produto.hidden = true;
+
+                mostrarPainel.hidden = true;
+
+                guia.hidden = false;
 
                 pararRotacao();
 
                 instrucao.textContent =
-                    "Aponte a câmera para o marcador Hiro.";
+                    "Posicione o marcador Hiro dentro da guia.";
 
                 instrucao.style.background =
                     "rgba(0, 0, 0, 0.8)";
